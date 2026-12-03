@@ -171,3 +171,27 @@ while True:
             print("Not valid! Sorry.")
             print("Enter nothing to play a card, enter quit to stop the game.")
             continue
+
+    get_top_user_card(user_game_deck)
+    get_top_computer_card(computer_game_deck)
+
+    user_rank = top_user_card[1]
+    computer_rank = top_computer_card[1]
+
+    user_rank_value = rank_names[user_rank]
+    computer_rank_value = rank_names[computer_rank]
+
+    print(f"{user_name} plays a(n) {user_rank_value} of {top_user_card[0]}...")
+    print(f"Computer plays a(n) {computer_rank_value} of {top_computer_card[0]}...")
+
+    if user_rank > computer_rank:
+        print(f"{user_name} wins the round!")
+        user_game_deck.insert(0, top_user_card)
+        user_game_deck.insert(0, top_computer_card)
+    elif computer_rank > user_rank:
+        print("Computer wins the round!")
+        computer_game_deck.insert(
+            0, top_computer_card
+        )
+        computer_game_deck.insert(0, top_user_card)
+        
