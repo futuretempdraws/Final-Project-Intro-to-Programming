@@ -107,3 +107,29 @@ def tie_game():
 # gets and returns the length of a deck
 def deck_length(deck):
     return len(deck)
+
+# --- Setting up Decks ---
+starting_game_deck = generate_list()
+random.shuffle(starting_game_deck)
+user_game_deck = starting_game_deck[:26]
+computer_game_deck = starting_game_deck[26:]
+
+# --- Initial run in Output Terminal ---
+print(f"{GREEN_TEXT_BRIGHT}Welcome to a game of war! The card game of course...{RESET}")
+dot_loop(3, 0.9)
+print(f"{GREEN_TEXT_BRIGHT}First, let's start off with your name!{RESET}")
+sleep(1.5)
+print(
+    f"{GREEN_TEXT_BRIGHT}What {ITALIC_ON}is{ITALIC_OFF} your name? Just a first name will do.{RESET}"
+)
+user_name = input("NAME: ")
+dot_loop(5, 0.9)
+print(
+    f"{GREEN_TEXT_BRIGHT}Great! {ITALIC_ON}{user_name}{ITALIC_OFF}, why don't we get this game started? I'll play as the computer.{RESET}"
+)
+sleep(1.5)
+print(f"{RED_TEXT_BRIGHT}Have fun!{RESET}")
+sleep(1.5)
+
+print(" --- STARTING GAME --- ")
+dot_loop(3, 1)
