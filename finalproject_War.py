@@ -9,5 +9,31 @@
 
 import random
 import sys
-import time
 from time import sleep
+
+# --- Variables ---
+rank_names = {
+    2: "2",
+    3: "3",
+    4: "4",
+    5: "5",
+    6: "6",
+    7: "7",
+    8: "8",
+    9: "9",
+    10: "10",
+    11: "Jack",
+    12: "Queen",
+    13: "King",
+    14: "Ace",
+}
+user_name = "Placeholder"
+round_counter = 0
+user_response = ""
+
+# --- Output Terminal Variables ---
+GREEN_TEXT_BRIGHT = "\033[92m"  # bright green text
+RED_TEXT_BRIGHT = "\033[91m"
+ITALIC_ON = "\033[3m"  # turns on italics only
+ITALIC_OFF = "\033[23m"  # turns off italics only
+RESET = "\033[0m"  # reset everything
