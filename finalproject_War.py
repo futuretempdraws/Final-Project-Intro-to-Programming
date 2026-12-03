@@ -190,8 +190,48 @@ while True:
         user_game_deck.insert(0, top_computer_card)
     elif computer_rank > user_rank:
         print("Computer wins the round!")
-        computer_game_deck.insert(
-            0, top_computer_card
-        )
+        computer_game_deck.insert(0, top_computer_card)
         computer_game_deck.insert(0, top_user_card)
-        
+    else:  # war starts
+        while True:
+            if (
+                len(user_game_deck) >= 4 and len(computer_game_deck) >= 4
+            ):  # if both players have enough cards to start a war...
+                for _ in range(4):
+                    user_war_pile.append(user_game_deck.pop())
+                    computer_war_pile.append(computer_game_deck.pop())
+            # Cases where either one has enough or none.
+            elif len(user_game_deck) < 4 and len(computer_game_deck) >= 4:
+                computer_wins()
+                sys.exit()
+            elif len(user_game_deck) >= 4 and len(computer_game_deck) < 4:
+                user_wins()
+                sys.exit()
+            elif len(user_game_deck) < 4 and len(computer_game_deck) < 4:
+                tie_game()
+                sys.exit()
+
+            if (
+                user_war_pile[-1][1] > computer_war_pile[-1][1]
+            ):  # user wins comparison, then all cards are put into the user's deck
+                print(f"{user_name} wins the round!")
+                user_game_deck.insert(0, top_user_card)
+                user_game_deck.insert(0, top_computer_card)
+                for card in user_war_pile:
+                    user_game_deck.append(card)
+                for card in computer_war_pile:
+                    user_game_deck.append(card)
+                break
+            elif (
+                computer_war_pile[-1][1] > user_war_pile[-1][1]
+            ):  # computer wins comparison, then all cards are put into the computer's deck
+                print("Computer wins the round!")
+                computer_game_deck.insert(0, top_user_card)
+                computer_game_deck.insert(0, top_computer_card)
+                for card in user_war_pile:
+                    computer_game_deck.append(card)
+                for card in computer_war_pile:
+                    computer_game_deck.append(card)
+                break
+            else:
+                continue
