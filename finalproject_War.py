@@ -108,6 +108,7 @@ def tie_game():
 def deck_length(deck):
     return len(deck)
 
+
 # --- Setting up Decks ---
 starting_game_deck = generate_list()
 random.shuffle(starting_game_deck)
@@ -133,3 +134,40 @@ sleep(1.5)
 
 print(" --- STARTING GAME --- ")
 dot_loop(3, 1)
+
+# --- Main Game Loop ---
+while True:
+    if len(user_game_deck) == 0:
+        computer_wins()
+        break
+    if len(computer_game_deck) == 0:
+        user_wins()
+        break
+
+    # --- Create or reset War piles ---
+    user_war_pile = []
+    computer_war_pile = []
+
+    round_counter += 1
+    print(f" --- ROUND {round_counter} --- ")
+
+    print(
+        f"{user_name}, you have {deck_length(user_game_deck)} cards in your deck this round."
+    )
+    print(
+        f"The computer has {deck_length(computer_game_deck)} cards in its deck this round."
+    )
+
+    print("Enter nothing to play a card, enter quit to stop the game.")
+    while True:
+        user_response = input("ENTER: ")
+        if not user_response.strip():
+            break
+        elif user_response.strip().lower() == "quit":
+            print("Stopping program...")
+            sleep(random.randint(2, 3))
+            sys.exit()
+        else:
+            print("Not valid! Sorry.")
+            print("Enter nothing to play a card, enter quit to stop the game.")
+            continue
